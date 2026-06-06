@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ============================================================
+       HEAD SECTION
+       Contains meta information about the page — not visible to
+       users, but important for browsers and search engines.
+  ============================================================ -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Daily Task Manager – A simple and clean To-Do application to organise your tasks and boost productivity." />
+  <meta name="author" content="Md Nazim" />
+  <meta name="keywords" content="to-do, task manager, productivity, daily planner, HTML project" />
+  <title>Daily Task Manager | Md Nazim</title>
+</head>
+
+<body>
+
+  <!-- ============================================================
+       HEADER SECTION
+       The top area of the page — shows the app title and a short
+       motivational tagline to welcome the user.
+  ============================================================ -->
+  <header>
+    <h1>Daily Task Manager</h1>
+    <p>
+      <em>"Your future is built by what you do today, not tomorrow. Check off the first task now!."</em>
+    </p>
+    <p>Stay focused. Stay organised. Get things done — one task at a time.</p>
+    <hr />
+  </header>
+
+
+  <!-- ============================================================
+       MAIN CONTENT
+       The <main> tag wraps all the primary content of the page.
+       This is a semantic HTML best practice for accessibility.
+  ============================================================ -->
+  <main>
+
+    <!-- ==========================================================
+         TASK INPUT SECTION
+         This is where the user types a new task and submits it.
+         Note: Without JavaScript, the form won't dynamically add
+         tasks — but this demonstrates correct HTML form structure.
+    ========================================================== -->
+    <section id="add-task">
+      <h2>Add a New Task</h2>
+      <p>Type your task below and click <strong>Add Task</strong> to add it to your list.</p>
+
+      <form action="#" method="post">
+
+        <!-- Task text input field -->
+        <label for="task-input"><strong>Task Description:</strong></label>
+        <br />
+        <input type="text" id="task-input" name="task" placeholder="e.g. Complete HTML assignment by 5 PM" size="50"
+          maxlength="200" required />
+
+        <br /><br />
+
+        <!-- Priority selector -->
+        <label for="task-priority"><strong>Priority Level:</strong></label>
+        <br />
+        <select id="task-priority" name="priority">
+          <option value="">-- Select Priority --</option>
+          <option value="high">🔴 High Priority</option>
+          <option value="medium">🟡 Medium Priority</option>
+          <option value="low">🟢 Low Priority</option>
+        </select>
+
+        <br /><br />
+
+        <!-- Due date input field -->
+        <label for="task-date"><strong>Due Date (optional):</strong></label>
+        <br />
+        <input type="date" id="task-date" name="due-date" />
+
+        <br /><br />
+
+        <!-- Submit button -->
+        <button type="submit">➕ Add Task</button>
+        &nbsp;
+        <button type="reset">🔄 Clear</button>
+
+      </form>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         TASK SUMMARY / STATS SECTION
+         A quick overview of total, pending, and completed tasks.
+         This helps users see their progress at a glance.
+    ========================================================== -->
+    <section id="task-summary">
+      <h2>Task Summary</h2>
+      <p>Here is a quick overview of your current tasks:</p>
+
+      <table border="1" cellpadding="8" cellspacing="0">
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Count</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Total Tasks</td>
+            <td>7</td>
+          </tr>
+          <tr>
+            <td>Pending Tasks</td>
+            <td>4</td>
+          </tr>
+          <tr>
+            <td>Completed Tasks</td>
+            <td>3</td>
+          </tr>
+        </tbody>
+        <tfoot>
+          <tr>
+            <td><strong>Completion Rate</strong></td>
+            <td><strong>42%</strong></td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         PENDING TASKS SECTION
+         Lists all tasks that are not yet completed.
+         Each task has an unchecked checkbox next to it.
+         Users can check a box to mark a task as complete.
+    ========================================================== -->
+    <section id="pending-tasks">
+      <h2>Pending Tasks</h2>
+      <p>The following tasks are still in progress. Check a box to mark it as done.</p>
+
+      <ol>
+
+        <!-- Task Item 1 — High Priority -->
+        <li>
+          <input type="checkbox" id="task-1" name="task-1" />
+          <label for="task-1">
+            <strong>Complete the HTML &amp; CSS assignment</strong>
+            &nbsp;
+            <span>High Priority</span>
+            &nbsp;|&nbsp;
+            <small>Due: 06 June 2025</small>
+          </label>
+        </li>
+
+        <!-- Task Item 2 — High Priority -->
+        <li>
+          <input type="checkbox" id="task-2" name="task-2" />
+          <label for="task-2">
+            <strong>Revise Data Structures — Arrays &amp; Linked Lists</strong>
+            &nbsp;
+            <span>High Priority</span>
+            &nbsp;|&nbsp;
+            <small>Due: 07 June 2025</small>
+          </label>
+        </li>
+
+        <!-- Task Item 3 — Medium Priority -->
+        <li>
+          <input type="checkbox" id="task-3" name="task-3" />
+          <label for="task-3">
+            <strong>Push today's projects to GitHub</strong>
+            &nbsp;
+            <span>Medium Priority</span>
+            &nbsp;|&nbsp;
+            <small>Due: 05 June 2025</small>
+          </label>
+        </li>
+
+        <!-- Task Item 4 — Low Priority -->
+        <li>
+          <input type="checkbox" id="task-4" name="task-4" />
+          <label for="task-4">
+            <strong>Read one article on Machine Learning</strong>
+            &nbsp;
+            <span>Low Priority</span>
+            &nbsp;|&nbsp;
+            <small>Due: 08 June 2025</small>
+          </label>
+        </li>
+
+      </ol>
+
+      <p><strong>Total Pending:</strong> 4 tasks</p>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         COMPLETED TASKS SECTION
+         Lists all tasks that have already been finished.
+         Checkboxes are pre-checked to show they are done.
+         The <del> tag strikes through the text — a common UI
+         pattern to visually indicate a completed task.
+    ========================================================== -->
+    <section id="completed-tasks">
+      <h2>Completed Tasks</h2>
+      <p>Great work! Here are the tasks you have already finished.</p>
+
+      <ol>
+
+        <!-- Completed Task 1 -->
+        <li>
+          <input type="checkbox" id="done-1" name="done-1" checked />
+          <label for="done-1">
+            <del>Set up the GitHub repository for the portfolio project</del>
+            &nbsp;
+            <small>✔ Completed on: 03 June 2025</small>
+          </label>
+        </li>
+
+        <!-- Completed Task 2 -->
+        <li>
+          <input type="checkbox" id="done-2" name="done-2" checked />
+          <label for="done-2">
+            <del>Build the personal portfolio HTML page</del>
+            &nbsp;
+            <small>✔ Completed on: 04 June 2025</small>
+          </label>
+        </li>
+
+        <!-- Completed Task 3 -->
+        <li>
+          <input type="checkbox" id="done-3" name="done-3" checked />
+          <label for="done-3">
+            <del>Complete LeetCode problem: Two Sum (Easy)</del>
+            &nbsp;
+            <small>✔ Completed on: 05 June 2025</small>
+          </label>
+        </li>
+
+      </ol>
+
+      <p><strong>Total Completed:</strong> 3 tasks &nbsp;—&nbsp; <strong>Keep it up!</strong></p>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         TIPS SECTION
+         Productivity tips add value to the app and make it feel
+         more complete. Good for GitHub projects as it shows
+         thoughtful, content-driven design.
+    ========================================================== -->
+    <section id="productivity-tips">
+      <h2>Productivity Tips</h2>
+      <p>Here are a few strategies to help you manage your tasks more effectively:</p>
+
+      <ol>
+        <li>
+          <strong>Prioritise ruthlessly.</strong>
+          Not all tasks are equally important. Focus on high-priority tasks first
+          before moving to medium or low-priority ones.
+        </li>
+        <li>
+          <strong>Break big tasks into smaller steps.</strong>
+          Large tasks feel overwhelming. Divide them into smaller, actionable
+          sub-tasks to make progress easier.
+        </li>
+        <li>
+          <strong>Set realistic deadlines.</strong>
+          Assign a due date to every task. This creates urgency and reduces
+          procrastination.
+        </li>
+        <li>
+          <strong>Review your list every morning.</strong>
+          Spend 5 minutes at the start of each day reviewing your pending tasks
+          and setting your top 3 priorities.
+        </li>
+        <li>
+          <strong>Celebrate small wins.</strong>
+          Completing a task — no matter how small — is progress. Acknowledge
+          it and keep moving forward.
+        </li>
+      </ol>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         ABOUT SECTION
+         Describes the purpose of the application. This section is
+         useful for GitHub project pages as it explains the project
+         to anyone who visits the repository or live demo.
+    ========================================================== -->
+    <section id="about">
+      <h2>About This Application</h2>
+
+      <p>
+        <strong>Daily Task Manager</strong> is a simple, clean, and beginner-friendly
+        To-Do application built using <strong>pure HTML5</strong> — no CSS, no JavaScript.
+        It was created as a practice project to demonstrate the correct use of
+        semantic HTML elements, proper document structure, and clean code organisation.
+      </p>
+
+      <p>
+        This project is ideal for anyone learning web development who wants to
+        understand the foundation of every web page before moving on to CSS styling
+        and JavaScript interactivity.
+      </p>
+
+      <h3>Technologies Used</h3>
+      <ul>
+        <li>HTML5 — Page structure and semantic markup</li>
+        <li>Semantic elements: <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>,
+          <code>&lt;footer&gt;</code>, <code>&lt;article&gt;</code></li>
+        <li>Form elements: <code>&lt;input&gt;</code>, <code>&lt;select&gt;</code>, <code>&lt;button&gt;</code>,
+          <code>&lt;label&gt;</code></li>
+        <li>Table elements: <code>&lt;table&gt;</code>, <code>&lt;thead&gt;</code>, <code>&lt;tbody&gt;</code>,
+          <code>&lt;tfoot&gt;</code></li>
+      </ul>
+
+      <h3>Learning Objectives</h3>
+      <ul>
+        <li>Understand and use semantic HTML5 elements correctly</li>
+        <li>Build a proper heading hierarchy (h1 → h2 → h3)</li>
+        <li>Structure forms with labels and input fields accessibly</li>
+        <li>Organise a multi-section page in a clean, readable way</li>
+        <li>Write well-commented, beginner-friendly HTML code</li>
+      </ul>
+
+      <h3>Future Improvements</h3>
+      <p>The following features can be added as you advance your skills:</p>
+      <ul>
+        <li><strong>CSS:</strong> Styling with colours, fonts, spacing, and responsive layout</li>
+        <li><strong>JavaScript:</strong> Dynamic task adding, deletion, and status toggling</li>
+        <li><strong>LocalStorage:</strong> Save tasks so they persist after page refresh</li>
+        <li><strong>Responsive Design:</strong> Optimise for mobile and tablet devices</li>
+        <li><strong>Notifications:</strong> Due-date reminders and browser notifications</li>
+      </ul>
+    </section>
+
+    <hr />
+
+
+    <!-- ==========================================================
+         CONTACT / LINKS SECTION
+         Links to the developer's profiles so visitors on GitHub
+         or a live demo can connect with the creator.
+    ========================================================== -->
+    <section id="contact">
+      <h2>Connect with the Developer</h2>
+      <p>Have feedback, suggestions, or want to collaborate? Reach out!</p>
+
+      <ul>
+        <li>
+          <strong>GitHub:</strong>
+          <a href="https://github.com/mdnazim-engineer">
+            github.com/mdnazim
+          </a>
+        </li>
+        <li>
+          <strong>LinkedIn:</strong>
+          <a href="https://www.linkedin.com/in/md-nazim-454b02399/">
+            linkedin.com/in/mdnazim
+          </a>
+        </li>
+        <li>
+          <strong>Email:</strong>
+          <a href="mailto:mdnazim61764@gmail.com">mdnazim61764@gmail.com</a>
+        </li>
+        <li>
+          <strong>Portfolio:</strong>
+          <a href="https://mdnazim-engineer.github.io/personal-portfolio/">
+            mdnazim.github.io
+          </a>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER SECTION
+       Appears at the very bottom of the page. Contains copyright
+       information and credits. Always use <footer> — it is the
+       correct semantic element for this purpose.
+  ============================================================ -->
+  <hr />
+  <footer>
+    <p>
+      &copy; 2026 <strong>Daily Task Manager</strong>
+      &nbsp;·&nbsp;
+      Created with by <strong>Md Nazim</strong>
+      &nbsp;·&nbsp;
+      Built using <strong>HTML5</strong>
+    </p>
+    <p>
+      <small>
+        This is an open-source practice project. Feel free to fork, modify,
+        and use it for learning purposes.
+        &nbsp;·&nbsp;
+        <a href="https://github.com/mdnazim-engineer">
+          View on GitHub
+        </a>
+      </small>
+    </p>
+    <p>
+      <a href="#top">↑ Back to Top</a>
+    </p>
+  </footer>
+
+</body>
+
+</html>
